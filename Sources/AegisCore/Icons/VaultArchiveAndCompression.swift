@@ -70,15 +70,16 @@ public enum ZipArchiveWriter {
             stream.avail_in = uInt(input.count)
             var res: Int32 = Z_OK
             repeat {
+                var producedLen = 0
                 res = buffer.withUnsafeMutableBytes { outPtr in
                     stream.next_out = outPtr.bindMemory(to: Bytef.self).baseAddress
                     stream.avail_out = uInt(chunkSize)
                     let r = deflate(&stream, Z_FINISH)
-                    let produced = chunkSize - Int(stream.avail_out)
-                    if produced > 0 {
-                        out.append(contentsOf: buffer[0..<produced])
-                    }
+                    producedLen = chunkSize - Int(stream.avail_out)
                     return r
+                }
+                if producedLen > 0 {
+                    out.append(contentsOf: buffer[0..<producedLen])
                 }
             } while res == Z_OK
             return res

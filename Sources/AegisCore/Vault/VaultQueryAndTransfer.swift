@@ -294,7 +294,7 @@ public enum DuplicateDetector {
                 primary.icon = dup.icon
             }
         }
-        try? repository.replaceEntry(primary)
+        _ = try? repository.replaceEntry(primary)
         for dup in group.duplicates {
             _ = try? repository.removeEntry(dup)
         }

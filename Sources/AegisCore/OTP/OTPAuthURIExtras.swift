@@ -317,7 +317,7 @@ public enum BackupInspector {
         } else {
             entryCount = -1
         }
-        let attrs = (try? FileManager.default.attributesOfItem(atPath: url.path)) as? [FileAttributeKey: Any]
+        let attrs = try? FileManager.default.attributesOfItem(atPath: url.path)
         let modDate = (attrs?[.modificationDate] as? Date) ?? Date()
         return BackupSnapshotDescriptor(
             filename: url.lastPathComponent,

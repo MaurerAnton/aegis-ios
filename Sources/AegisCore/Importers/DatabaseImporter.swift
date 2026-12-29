@@ -223,7 +223,7 @@ public struct WinAuthImporter: DatabaseImporterProtocol {
         public var isEncrypted: Bool { inner.isEncrypted }
 
         public func convert() throws -> DatabaseImporterResult {
-            var result = try inner.convert()
+            let result = try inner.convert()
             for entry in result.entries.values {
                 entry.issuer = entry.name
                 entry.name = "WinAuth"

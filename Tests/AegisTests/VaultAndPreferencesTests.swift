@@ -12,6 +12,7 @@
 // - VaultViewModel lock/unlock, HOTP counter increment, filtering, sorting, export/import
 
 import XCTest
+import LocalAuthentication
 @testable import AegisCore
 
 @MainActor

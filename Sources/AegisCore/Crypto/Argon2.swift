@@ -196,7 +196,7 @@ public enum Argon2 {
         }
 
         // Fill passes
-        var zeroBlock = [UInt64](repeating: 0, count: wordsPerBlock)
+        let zeroBlock = [UInt64](repeating: 0, count: wordsPerBlock)
         var inputBlock = [UInt64](repeating: 0, count: wordsPerBlock)
         var addressBlock = [UInt64](repeating: 0, count: wordsPerBlock)
         var prevBlock = [UInt64](repeating: 0, count: wordsPerBlock)

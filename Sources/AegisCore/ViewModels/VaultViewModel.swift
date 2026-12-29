@@ -479,13 +479,13 @@ public final class VaultViewModel: ObservableObject {
     }
 
     public func updateEntry(_ entry: VaultEntry) {
-        try? repository.replaceEntry(entry)
+        _ = try? repository.replaceEntry(entry)
         save()
         refreshFromRepository()
     }
 
     public func deleteEntry(_ entry: VaultEntry) {
-        try? repository.removeEntry(entry)
+        _ = try? repository.removeEntry(entry)
         selectedEntryIDs.remove(entry.id)
         save()
         refreshFromRepository()
@@ -494,7 +494,7 @@ public final class VaultViewModel: ObservableObject {
     public func deleteEntries(_ ids: Set<UUID>) {
         for id in ids {
             if let entry = entries.first(where: { $0.id == id }) {
-                try? repository.removeEntry(entry)
+                _ = try? repository.removeEntry(entry)
             }
         }
         selectedEntryIDs.removeAll()
@@ -609,7 +609,7 @@ public final class VaultViewModel: ObservableObject {
         guard !trimmed.isEmpty else { return }
         var updated = group
         updated.name = trimmed
-        try? repository.vault.groups.replace(updated)
+        _ = try? repository.vault.groups.replace(updated)
         save()
         refreshFromRepository()
     }
@@ -691,7 +691,7 @@ public final class VaultViewModel: ObservableObject {
     }
 
     public func importEntries(from data: Data, fileName: String? = nil, password: String? = nil, replaceExisting: Bool = false) throws -> (imported: Int, errors: [DatabaseImporterEntryException]) {
-        guard let (importer, initialState) = ImporterCatalog.autoDetect(data: data, fileName: fileName) else {
+        guard let (_, initialState) = ImporterCatalog.autoDetect(data: data, fileName: fileName) else {
             throw VaultAuthError.importFailed("Unrecognized backup format")
         }
         var state = initialState

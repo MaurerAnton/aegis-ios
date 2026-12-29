@@ -76,8 +76,7 @@ public struct GoogleAuthInfo: Transferable, Equatable {
     /// Parses an `otpauth://` or `motp://` URI string.
     public static func parseUri(_ string: String) throws -> GoogleAuthInfo {
         let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let components = URLComponents(string: trimmed),
-              let scheme = components.scheme?.lowercased() else {
+        guard let components = URLComponents(string: trimmed) else {
             throw GoogleAuthInfoError.badURIFormat(trimmed)
         }
         return try parseUri(components, original: trimmed)
@@ -87,7 +86,7 @@ public struct GoogleAuthInfo: Transferable, Equatable {
         guard let scheme = components.scheme?.lowercased() else {
             throw GoogleAuthInfoError.unsupportedProtocol(nil)
         }
-        guard scheme == scheme || scheme == MotpInfo.scheme else {
+        guard scheme == Self.scheme || scheme == MotpInfo.scheme else {
             throw GoogleAuthInfoError.unsupportedProtocol(scheme)
         }
 

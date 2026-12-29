@@ -320,7 +320,7 @@ public final class IconResolver {
         for entry in vault.getEntries() {
             guard let icon = entry.icon, IconImageProcessor.needsOptimization(icon) else { continue }
             if let resized = try? IconImageProcessor.processImageData(icon.bytes) {
-                try? vault.editEntry(entry) { editable in
+                _ = try? vault.editEntry(entry) { editable in
                     editable.icon = resized
                 }
                 optimizedCount += 1

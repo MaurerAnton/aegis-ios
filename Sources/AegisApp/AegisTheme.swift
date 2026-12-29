@@ -6,6 +6,7 @@
 // Design tokens, colors, typography, and color schemes for Aegis Authenticator iOS.
 
 import SwiftUI
+import AegisCore
 
 public enum AegisTheme {
     // Brand palette matching Aegis Android Material theme

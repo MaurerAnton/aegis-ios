@@ -1,0 +1,20 @@
+# NOTICE
+
+This repository (`MaurerAnton/aegis-ios`) is a native iOS port of **Aegis Authenticator**.
+
+- Upstream project: Aegis Authenticator (`beemdevelopment/Aegis`)
+- Upstream repository: https://github.com/beemdevelopment/Aegis
+- Upstream commit SHA: `d5b5246efee1fa2c0cf2466e3df87a4f8b33a2f8`
+- Upstream license: GNU General Public License v3.0 (`GPL-3.0-only`)
+- Original authors & copyright: Beem Development and Aegis contributors
+
+All third-party Android AOSP/Java dependencies of upstream are replaced on iOS with native Apple system frameworks:
+
+- **CryptoKit & CommonCrypto** for AES-256-GCM, SHA-1/256/512, HMAC, MD5, PBKDF2, AES-CBC/ECB
+- **Pure-Swift RFC 7914 scrypt** (ported from Bouncy Castle MIT-licensed Salsa20/SCrypt reference in Aegis)
+- **Pure-Swift RFC 9106 Argon2id/Argon2i/Argon2d** with RFC 7693 BLAKE2b for Proton Authenticator & Stratum importers
+- **LocalAuthentication & Security (Keychain)** for Face ID / Touch ID biometric vault unlock
+- **AVFoundation & CoreImage** for QR code camera scanning, photo detection, and QR generation
+- **SQLite3** for read-only parsing of Google Authenticator, Microsoft Authenticator, and Stratum internal databases
+
+Licensed under the GNU General Public License v3.0 (`GPL-3.0-only`). See `LICENSE` for the full license text.

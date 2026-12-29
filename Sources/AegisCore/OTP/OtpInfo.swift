@@ -204,7 +204,7 @@ public class TotpInfo: OtpInfo {
     public override var periodSeconds: Int { period }
     public override var typeId: String { Self.id }
 
-    public override init(secret: Data) throws {
+    public init(secret: Data) throws {
         try super.init(secret: secret, algorithm: OtpInfo.defaultAlgorithm, digits: OtpInfo.defaultDigits)
         try setPeriod(Self.defaultPeriod)
     }
@@ -273,7 +273,7 @@ public final class HotpInfo: OtpInfo {
     public override var typeId: String { Self.id }
     public override var isTimeBased: Bool { false }
 
-    public override init(secret: Data) throws {
+    public init(secret: Data) throws {
         try super.init(secret: secret, algorithm: OtpInfo.defaultAlgorithm, digits: OtpInfo.defaultDigits)
         try setCounter(Self.defaultCounter)
     }

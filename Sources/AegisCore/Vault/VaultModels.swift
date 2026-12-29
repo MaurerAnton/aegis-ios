@@ -528,7 +528,7 @@ public class Slot: Identifiable, Equatable {
     /// Decrypts the master key stored in this slot with the given AES key.
     public func getKey(cipherKey: Data) throws -> MasterKey {
         let res = try CryptoUtils.decrypt(encryptedMasterKey, key: cipherKey, params: encryptedMasterKeyParams)
-        return try MasterKey(bytes: res.data)
+        return try MasterKey(bytes: res)
     }
 
     /// Encrypts and stores the master key in this slot using the given AES key.

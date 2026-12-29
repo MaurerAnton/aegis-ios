@@ -319,9 +319,31 @@ public struct FreeOtpImporter: DatabaseImporterProtocol {
                   let mkObj = try? JSONSerialization.jsonObject(with: Data(mkStr.utf8)) as? [String: Any] else {
                 throw DatabaseImporterError.invalidFormat("Missing masterKey in FreeOTP v2 backup")
             }
-            return EncryptedState(masterKeyObj: mkObj, entries: entries)
+            return try EncryptedState(masterKeyObj: mkObj, entries: entries)
         }
         return try readV1(data: data)
+    }
+
+    static func toBytes(_ value: Any?) throws -> Data {
+        guard let arr = value as? [Any] else {
+            throw DatabaseImporterError.invalidFormat("Expected byte array")
+        }
+        var bytes: [UInt8] = []
+        bytes.reserveCapacity(arr.count)
+        for item in arr {
+            let intVal: Int
+            if let n = item as? Int {
+                intVal = n
+            } else if let n = item as? Int64 {
+                intVal = Int(n)
+            } else if let n = item as? NSNumber {
+                intVal = n.intValue
+            } else {
+                throw DatabaseImporterError.invalidFormat("Invalid byte value")
+            }
+            bytes.append(UInt8(truncatingIfNeeded: intVal))
+        }
+        return Data(bytes)
     }
 
     private func readV1(data: Data) throws -> DatabaseImporterState {
@@ -362,10 +384,10 @@ public struct FreeOtpImporter: DatabaseImporterProtocol {
             }
             self.mkAlgo = algo
             self.mkCipher = cipher
-            self.mkCipherText = try Self.toBytes(keyObj["mCipherText"])
-            self.mkParameters = try Self.toBytes(keyObj["mParameters"])
+            self.mkCipherText = try FreeOtpImporter.toBytes(keyObj["mCipherText"])
+            self.mkParameters = try FreeOtpImporter.toBytes(keyObj["mParameters"])
             self.mkToken = Data((keyObj["mToken"] as? String ?? "").utf8)
-            self.mkSalt = try Self.toBytes(mkObj["mSalt"])
+            self.mkSalt = try FreeOtpImporter.toBytes(mkObj["mSalt"])
             self.mkIterations = mkObj["mIterations"] as? Int ?? 0
             self.entries = entries
         }

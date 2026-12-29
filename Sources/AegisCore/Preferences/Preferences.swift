@@ -250,7 +250,7 @@ public final class Preferences {
         if defaults.object(forKey: oldKey) != nil {
             let isEnabled = defaults.bool(forKey: oldKey)
             if isEnabled {
-                setCopyBehavior(.singleTap)
+                copyBehavior = .singleTap
             }
             defaults.removeObject(forKey: oldKey)
         }
@@ -608,7 +608,7 @@ public final class Preferences {
         get { defaults.bool(forKey: key("pref_backups")) }
         set {
             defaults.set(newValue, forKey: key("pref_backups"))
-            setBuiltInBackupResult(nil)
+            builtInBackupResult = nil
         }
     }
 

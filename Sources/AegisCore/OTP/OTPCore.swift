@@ -179,7 +179,7 @@ public struct YAOTP: Equatable {
         let masked = ((code % mod) + mod) % mod
         var value = masked
         var chars = [Character](repeating: "a", count: digits)
-        let aScalar = UnicodeScalar("a")!
+        let aScalar = UnicodeScalar("a")
         var i = digits - 1
         while i >= 0 {
             let ch = Character(UnicodeScalar(aScalar.value + UInt32(value % Self.enAlphabetLength))!)

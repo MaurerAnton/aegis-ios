@@ -165,12 +165,14 @@ public enum ZipArchiveWriter {
 private extension Data {
     mutating func appendLE16(_ value: UInt16) {
         var le = value.littleEndian
-        withUnsafeBytes(of: &le) { append(contentsOf: $0) }
+        let bytes = Swift.withUnsafeBytes(of: &le) { Data($0) }
+        append(bytes)
     }
 
     mutating func appendLE32(_ value: UInt32) {
         var le = value.littleEndian
-        withUnsafeBytes(of: &le) { append(contentsOf: $0) }
+        let bytes = Swift.withUnsafeBytes(of: &le) { Data($0) }
+        append(bytes)
     }
 }
 

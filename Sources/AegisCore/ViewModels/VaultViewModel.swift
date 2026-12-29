@@ -311,7 +311,9 @@ public final class VaultViewModel: ObservableObject {
             updated = try attachBiometricSlot(to: updated)
             biometricsEnabled = true
         } else {
-            updated.slots.slots.removeAll { $0 is BiometricSlot }
+            var slots = updated.slots
+            slots.slots.removeAll { $0 is BiometricSlot }
+            updated = VaultFileCredentials(key: updated.key, slots: slots)
             KeychainHelper.delete(key: "biometric_wrap_key")
             biometricsEnabled = false
         }
@@ -548,9 +550,9 @@ public final class VaultViewModel: ObservableObject {
     /// Remaining seconds until next TOTP rotation for an entry.
     public func secondsRemaining(for entry: VaultEntry) -> Int {
         guard let totp = entry.info as? TotpInfo else { return 0 }
-        let periodMs = totp.period * 1000
+        let periodMs = Int64(totp.period) * 1000
         let nowMs = Int64(floor(currentDate.timeIntervalSince1970 * 1000))
-        let remMs = periodMs - (nowMs % Int64(periodMs))
+        let remMs = periodMs - (nowMs % periodMs)
         return max(0, Int((remMs + 999) / 1000))
     }
 
@@ -605,7 +607,9 @@ public final class VaultViewModel: ObservableObject {
     public func renameGroup(_ group: VaultGroup, newName: String) {
         let trimmed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        group.name = trimmed
+        var updated = group
+        updated.name = trimmed
+        try? repository.vault.groups.replace(updated)
         save()
         refreshFromRepository()
     }

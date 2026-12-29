@@ -46,7 +46,7 @@ public class OtpInfo: Equatable {
     public var algorithm: String
     public var digits: Int
 
-    public init(secret: Data) throws {
+    public convenience init(secret: Data) throws {
         try self.init(secret: secret, algorithm: Self.defaultAlgorithm, digits: Self.defaultDigits)
     }
 
@@ -205,7 +205,7 @@ public class TotpInfo: OtpInfo {
     public override var typeId: String { Self.id }
 
     public override init(secret: Data) throws {
-        try super.init(secret: secret)
+        try super.init(secret: secret, algorithm: OtpInfo.defaultAlgorithm, digits: OtpInfo.defaultDigits)
         try setPeriod(Self.defaultPeriod)
     }
 
@@ -274,12 +274,12 @@ public final class HotpInfo: OtpInfo {
     public override var isTimeBased: Bool { false }
 
     public override init(secret: Data) throws {
-        try super.init(secret: secret)
+        try super.init(secret: secret, algorithm: OtpInfo.defaultAlgorithm, digits: OtpInfo.defaultDigits)
         try setCounter(Self.defaultCounter)
     }
 
     public init(secret: Data, counter: Int64) throws {
-        try super.init(secret: secret)
+        try super.init(secret: secret, algorithm: OtpInfo.defaultAlgorithm, digits: OtpInfo.defaultDigits)
         try setCounter(counter)
     }
 

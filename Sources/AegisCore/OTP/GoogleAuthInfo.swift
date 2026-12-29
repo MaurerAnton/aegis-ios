@@ -452,7 +452,7 @@ public struct GoogleAuthInfo: Transferable, Equatable {
             let encodedBytes = payload.serializedData()
             let dataStr = Base64Codec.encode(encodedBytes)
             var components = URLComponents()
-            components.scheme = Self.schemeExport
+            components.scheme = GoogleAuthInfo.schemeExport
             components.host = "offline"
             components.queryItems = [URLQueryItem(name: "data", value: dataStr)]
             guard let url = components.url else {

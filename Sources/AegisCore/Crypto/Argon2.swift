@@ -473,6 +473,7 @@ public enum Argon2 {
 private extension Data {
     mutating func appendLE32(_ value: UInt32) {
         var le = value.littleEndian
-        withUnsafeBytes(of: &le) { append(contentsOf: $0) }
+        let bytes = Swift.withUnsafeBytes(of: &le) { Data($0) }
+        append(bytes)
     }
 }

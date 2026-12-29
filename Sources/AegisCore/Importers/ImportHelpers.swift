@@ -334,10 +334,10 @@ public enum SqliteReader {
         defer { sqlite3_finalize(statement) }
 
         var rows: [Row] = []
-        let colCount = sqlite3_column_count(statement)
+        let colCount = Int(sqlite3_column_count(statement))
         var colNames: [String] = []
         for i in 0..<colCount {
-            if let cName = sqlite3_column_name(statement, i) {
+            if let cName = sqlite3_column_name(statement, Int32(i)) {
                 colNames.append(String(cString: cName))
             } else {
                 colNames.append("col_\(i)")
@@ -347,22 +347,23 @@ public enum SqliteReader {
         while sqlite3_step(statement) == SQLITE_ROW {
             var dict: [String: Any?] = [:]
             for i in 0..<colCount {
-                let type = sqlite3_column_type(statement, i)
+                let colIdx = Int32(i)
+                let type = sqlite3_column_type(statement, colIdx)
                 let name = colNames[i]
                 switch type {
                 case SQLITE_INTEGER:
-                    dict[name] = Int64(sqlite3_column_int64(statement, i))
+                    dict[name] = Int64(sqlite3_column_int64(statement, colIdx))
                 case SQLITE_FLOAT:
-                    dict[name] = sqlite3_column_double(statement, i)
+                    dict[name] = sqlite3_column_double(statement, colIdx)
                 case SQLITE_TEXT:
-                    if let text = sqlite3_column_text(statement, i) {
+                    if let text = sqlite3_column_text(statement, colIdx) {
                         dict[name] = String(cString: text)
                     } else {
                         dict[name] = nil
                     }
                 case SQLITE_BLOB:
-                    if let blob = sqlite3_column_blob(statement, i) {
-                        let count = Int(sqlite3_column_bytes(statement, i))
+                    if let blob = sqlite3_column_blob(statement, colIdx) {
+                        let count = Int(sqlite3_column_bytes(statement, colIdx))
                         dict[name] = Data(bytes: blob, count: count)
                     } else {
                         dict[name] = Data()

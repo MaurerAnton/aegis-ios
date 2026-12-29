@@ -194,7 +194,7 @@ public class OtpInfo: Equatable {
 }
 
 /// TOTP model matching `otp/TotpInfo.java`.
-public final class TotpInfo: OtpInfo {
+public class TotpInfo: OtpInfo {
     public static let id = "totp"
     public static let defaultPeriod = 30
 
@@ -204,7 +204,7 @@ public final class TotpInfo: OtpInfo {
     public override var periodSeconds: Int { period }
     public override var typeId: String { Self.id }
 
-    public init(secret: Data) throws {
+    public override init(secret: Data) throws {
         try super.init(secret: secret)
         try setPeriod(Self.defaultPeriod)
     }
@@ -273,7 +273,7 @@ public final class HotpInfo: OtpInfo {
     public override var typeId: String { Self.id }
     public override var isTimeBased: Bool { false }
 
-    public init(secret: Data) throws {
+    public override init(secret: Data) throws {
         try super.init(secret: secret)
         try setCounter(Self.defaultCounter)
     }
@@ -331,11 +331,11 @@ public final class SteamInfo: TotpInfo {
     public static let steamId = "steam"
     public static let steamDigits = 5
 
-    public init(secret: Data) throws {
+    public override init(secret: Data) throws {
         try super.init(secret: secret, algorithm: OtpInfo.defaultAlgorithm, digits: Self.steamDigits, period: TotpInfo.defaultPeriod)
     }
 
-    public init(secret: Data, algorithm: String, digits: Int, period: Int) throws {
+    public override init(secret: Data, algorithm: String, digits: Int, period: Int) throws {
         try super.init(secret: secret, algorithm: algorithm, digits: digits, period: period)
     }
 

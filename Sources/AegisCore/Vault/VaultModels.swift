@@ -596,7 +596,7 @@ public class Slot: Identifiable, Equatable {
 }
 
 /// Raw slot matching `vault/slots/RawSlot.java`.
-public final class RawSlot: Slot {
+public class RawSlot: Slot {
     public override var type: Int { Slot.typeRaw }
 }
 

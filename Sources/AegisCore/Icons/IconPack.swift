@@ -33,6 +33,7 @@ public enum IconPackError: Error, Equatable, LocalizedError {
 
 /// Icon pack model matching `icons/IconPack.java`.
 public struct IconPack: Equatable, Identifiable {
+    public var id: UUID { uuid }
     public enum MatchType {
         case normal
         case inverse

@@ -925,12 +925,12 @@ public struct StratumImporter: DatabaseImporterProtocol {
         }
         let headStr = String(data: data.prefix(Self.header.count), encoding: .utf8) ?? ""
         if headStr == Self.header {
-            guard data.count >= 14 + 16 + 12 + 16 else {
+            guard data.count >= 16 + 16 + 12 + 16 else {
                 throw DatabaseImporterError.invalidFormat("Truncated Stratum encrypted file")
             }
-            let salt = data.subdata(in: 14..<30)
-            let iv = data.subdata(in: 30..<42)
-            let ciphertext = data.subdata(in: 42..<data.count)
+            let salt = data.subdata(in: 16..<32)
+            let iv = data.subdata(in: 32..<44)
+            let ciphertext = data.subdata(in: 44..<data.count)
             return EncryptedState(salt: salt, iv: iv, data: ciphertext)
         } else if headStr == Self.headerLegacy {
             guard data.count >= 16 + 20 + 16 + 16 else {
@@ -978,7 +978,7 @@ public struct StratumImporter: DatabaseImporterProtocol {
                     parallelism: 4,
                     tagLength: 32,
                     type: .id,
-                    version: 0x10
+                    version: 0x13
                 )
             } catch {
                 throw DatabaseImporterError.generic("\(error)")

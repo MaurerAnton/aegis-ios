@@ -356,7 +356,9 @@ struct MainVaultView: View {
                     viewModel.isSelectionMode = true
                     viewModel.toggleSelection(for: entry.id)
                 }
-            }
+            },
+            onEdit: { editingEntry = entry },
+            onShare: { sharingEntry = entry }
         )
     }
 
@@ -477,6 +479,8 @@ struct EntryCardView: View {
     let isHighlighted: Bool
     let onTap: () -> Void
     let onLongPress: () -> Void
+    let onEdit: () -> Void
+    let onShare: () -> Void
 
     private var remainingSeconds: Int {
         viewModel.secondsRemaining(for: entry)
@@ -575,12 +579,12 @@ struct EntryCardView: View {
         )
         .contextMenu {
             Button {
-                editingEntry = entry
+                onEdit()
             } label: {
                 Label("Edit", systemImage: "pencil")
             }
             Button {
-                sharingEntry = entry
+                onShare()
             } label: {
                 Label("Share QR / URI", systemImage: "qrcode")
             }

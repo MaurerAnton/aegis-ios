@@ -69,6 +69,11 @@ targets:
     platform: iOS
     sources:
       - path: Tests/AegisTests
+        excludes:
+          - "Fixtures/**"
+      - path: Tests/AegisTests/Fixtures
+        type: folder
+        buildPhase: resources
     dependencies:
       - target: AegisCore
     settings:

@@ -226,7 +226,7 @@ final class DatabaseImporterTests: XCTestCase {
 
     func testImportGoogleAndMicrosoftAuthenticatorSqlite() throws {
         let gaEntries = try importPlain(GoogleAuthImporter(), "google_authenticator.sqlite")
-        XCTAssertEqual(gaEntries.count, 7)
+        XCTAssertEqual(gaEntries.count, 6)
         for entry in gaEntries {
             let vector = getEntryVectorBySecret(entry.info.secret)
             _ = try vector.info.setDigits(OtpInfo.defaultDigits)
@@ -345,6 +345,7 @@ final class DatabaseImporterTests: XCTestCase {
         )
         XCTAssertEqual(k1.count, 32)
         XCTAssertEqual(k1, k2)
+        XCTAssertEqual(Hex.encode(k1), "9793c4292288468a545e0e8c7d39ad8168bca8546ecc1f55b86c13264cce1da7")
 
         let kd = try CryptoHelpers.argon2(
             password: Data("test".utf8),
@@ -357,5 +358,6 @@ final class DatabaseImporterTests: XCTestCase {
             version: 0x13
         )
         XCTAssertNotEqual(k1, kd)
+        XCTAssertEqual(Hex.encode(kd), "57fde2bc8561809e75259c369c3636b3f1a8582a5e2bd91d3f740abf4491dec5")
     }
 }

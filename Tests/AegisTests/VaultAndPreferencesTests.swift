@@ -304,7 +304,7 @@ final class VaultAndPreferencesTests: XCTestCase {
 
         // Remove group cleans entries
         try repo.removeGroup(g1)
-        XCTAssertFalse(repo.getEntryByUUID(firstID).groups.contains(g1.id))
+        XCTAssertFalse(try repo.getEntryByUUID(firstID).groups.contains(g1.id))
         try repo.save()
 
         // Export URIs & HTML

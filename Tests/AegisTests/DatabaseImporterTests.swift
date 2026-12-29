@@ -133,7 +133,7 @@ final class DatabaseImporterTests: XCTestCase {
         for entry in entries {
             let vector = getEntryVectorBySecret(entry.info.secret)
             _ = try entry.info.setDigits(OtpInfo.defaultDigits)
-            (vector.info as! TotpInfo).setPeriod(TotpInfo.defaultPeriod)
+            try (vector.info as! TotpInfo).setPeriod(TotpInfo.defaultPeriod)
             _ = try vector.info.setAlgorithm(OtpInfo.defaultAlgorithm)
             vector.name = vector.name.lowercased()
             try assertImportedEntryVector(vector, entry)
@@ -145,7 +145,7 @@ final class DatabaseImporterTests: XCTestCase {
         for entry in entries {
             let vector = getEntryVectorBySecret(entry.info.secret)
             _ = try entry.info.setDigits(OtpInfo.defaultDigits)
-            (vector.info as! TotpInfo).setPeriod(TotpInfo.defaultPeriod)
+            try (vector.info as! TotpInfo).setPeriod(TotpInfo.defaultPeriod)
             _ = try vector.info.setAlgorithm(OtpInfo.defaultAlgorithm)
             vector.name = vector.name.lowercased()
             try assertImportedEntryVector(vector, entry)
@@ -198,7 +198,7 @@ final class DatabaseImporterTests: XCTestCase {
             for entry in list {
                 let vector = getEntryVectorBySecret(entry.info.secret)
                 _ = try vector.info.setAlgorithm(OtpInfo.defaultAlgorithm)
-                (entry.info as! TotpInfo).setPeriod((vector.info as! TotpInfo).period)
+                try (entry.info as! TotpInfo).setPeriod((vector.info as! TotpInfo).period)
                 try assertImportedEntryVector(vector, entry)
             }
         }
@@ -230,7 +230,7 @@ final class DatabaseImporterTests: XCTestCase {
         for entry in gaEntries {
             let vector = getEntryVectorBySecret(entry.info.secret)
             _ = try vector.info.setDigits(OtpInfo.defaultDigits)
-            if let totp = vector.info as? TotpInfo { totp.setPeriod(TotpInfo.defaultPeriod) }
+            if let totp = vector.info as? TotpInfo { try totp.setPeriod(TotpInfo.defaultPeriod) }
             _ = try vector.info.setAlgorithm(OtpInfo.defaultAlgorithm)
             try assertImportedEntryVector(vector, entry)
         }
